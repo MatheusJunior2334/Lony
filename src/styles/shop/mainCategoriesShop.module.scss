@@ -2,6 +2,8 @@
 @import '../base/mixins';
 
 
+.h2Title { text-align: center; margin: $marginSection 0;}
+
 .carouselContainer {
     position: relative;
     display: flex;
@@ -33,6 +35,10 @@
     .carouselSwiper {
         width: calc(100% - 60px);
 
+        display: flex;
+        column-gap: 30px;
+        margin: 0 5%;
+
         // &:hover .categoryBtn:not(:hover) {
         //     opacity: 0.7;
         // }
@@ -43,23 +49,24 @@
             justify-content: center;
 
             .categoryBtn {
-                width: 165px;
-                height: 165px;
+                width: auto;
+                height: 56px;
     
                 display: flex;
-                flex-direction: column;
+                flex-direction: row-reverse;
                 align-items: center;
                 justify-content: center;
-                border-radius: 20px;
-                row-gap: 10px;
+                border-radius: 4px;
+                column-gap: 10px;
                 margin: 14px 0px;
+                padding: 6px 20px;
     
                 transition: transform 0.3s ease, opacity 0.3s ease;
                 cursor: pointer;
     
                 img {
-                    width: 110px;
-                    height: auto;
+                    width: auto;
+                    height: 100%;
     
                     background-color: $pageWhiteColour;
                     border-radius: 50%;
@@ -73,6 +80,55 @@
                 &:hover { transform: scale(1.05); }
             }
         }
+    }
+}
+
+.carouselContainer2 {
+    position: relative;
+
+    display: flex;
+    
+    margin: $marginSection 5%;
+    border-radius: 14px;
+    overflow: hidden;
+
+    .leftSide {
+        position: relative;
+        width: 30%;
+        
+        display: flex;
+
+        img { width: 100%; height: auto; z-index: -1; }
+
+        .categoryText {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,rgb(0 0 0 / 0.4) 0%, rgba(0 0 0 / 0.2) 100%);
+            bottom: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+
+            z-index: 1;
+
+            h3 {
+                text-align: center;
+                font-family: adelia; color: $pageWhiteColour;
+                font-size: 32px;
+                font-weight: normal;
+                padding-bottom: 30px;
+            }
+        }
+    }
+
+    .rightSide {
+        display: flex;
+
+        width: 70%;
+        
+        background: linear-gradient(90deg,rgba(17, 17, 17, 0.4) 0%, rgba(242, 87, 116, 0.2) 0%);
     }
 }
 

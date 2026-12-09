@@ -37,7 +37,7 @@ export const MainSection = () => {
                             alt='Imagem de mulher sentada'
                             width={172}
                             height={380}
-                            quality={50}
+                            quality={75}
                             loading='lazy'
                             className={styles.seatedWomanImage}
                         />

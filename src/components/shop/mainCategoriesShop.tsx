@@ -1,12 +1,9 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
 import Image from 'next/image';
+import pinkBianka from '../../../public/assets/images/shop/categories/Vestidos - Image.png'
 
-import 'swiper/css';
-import 'swiper/css/navigation';
 import styles from '../../styles/shop/mainCategoriesShop.module.scss';
 import { ArrowCarouselIcon } from '../../../public/assets/icons/arrowCarouselIcon';
 
@@ -31,60 +28,55 @@ export const MainCategoriesShop: React.FC = () => {
   const nextRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className={styles.carouselContainer}>
-      <button ref={prevRef} className={styles.leftBtn}>
-        <ArrowCarouselIcon />
-      </button>
+    <>
+      <h2 className={styles.h2Title}>"DESCUBRA O SEU EU INTERIOR"</h2>
 
-      <button ref={nextRef} className={styles.rightBtn}>
-        <ArrowCarouselIcon />
-      </button>
+      <div className={styles.carouselContainer}>
+        <button ref={prevRef} className={styles.leftBtn}>
+          <ArrowCarouselIcon />
+        </button>
 
-      <Swiper
-        modules={[Navigation]}
-        spaceBetween={16}
-        slidesPerView="auto"
-        navigation={{
-          prevEl: prevRef.current,
-          nextEl: nextRef.current
-        }}
-        onSwiper={(swiper) => {
-          if (swiper.params.navigation) {
-            if (typeof swiper.params.navigation !== 'boolean') {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
-              swiper.navigation.init();
-              swiper.navigation.update();
-            }
-          }
-        }}
-        breakpoints={{
-          1: { slidesPerView: 2 },
-          390: { slidesPerView: 3 },
-          670: { slidesPerView: 4 },
-          1024: { slidesPerView: 5 },
-          1280: { slidesPerView: 6 }
-        }}
-        className={styles.carouselSwiper}
-      >
-        {categoriesItems.map((category, index) => (
-          <SwiperSlide key={index} className={styles.carouselSlide}>
-            <div
-              className={styles.categoryBtn}
-              style={{ background: `linear-gradient(270deg, rgba(${category.colour}, 1) 0%, rgba(${category.colour}, 0.5) 100%)` }}
-            >
-              <Image
-                src={category.icon}
-                alt={`${category.text} Icon`}
-                width={240}
-                height={240}
-                priority
-              />
-              <span>{category.text}</span>
+        <button ref={nextRef} className={styles.rightBtn}>
+          <ArrowCarouselIcon />
+        </button>
+
+        <div
+          className={styles.carouselSwiper}
+        >
+          {categoriesItems.map((category, index) => (
+            <div key={index} className={styles.carouselSlide}>
+              <div
+                className={styles.categoryBtn}
+                style={{ background: `linear-gradient(270deg, rgba(${category.colour}, 1) 0%, rgba(${category.colour}, 0.5) 100%)` }}
+              >
+                <Image
+                  src={category.icon}
+                  alt={`${category.text} Icon`}
+                  width={240}
+                  height={240}
+                  priority
+                />
+                <span>{category.text}</span>
+              </div>
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.carouselContainer2}>
+        <div className={styles.leftSide}>
+          <Image
+            src={pinkBianka}
+            alt=''
+          />
+          <div className={styles.categoryText}>
+            <h3>Vestidos</h3>
+          </div>
+        </div>
+
+        <div className={styles.rightSide}>
+        </div>
+      </div>
+    </>
   );
 };
